@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 export default function VoiceMonitorPage() {
 
-  const [features, setFeatures] = useState<{ pitch: number; jitter: number; shimmer: number; hnr: number; gender: string } | null>(null)
+  const [features, setFeatures] = useState<{ pitch: number; jitter: number; shimmer: number; hnr: number; gender: string, result: string } | null>(null)
 
   async function getVoice(e: React.ChangeEvent<HTMLInputElement>) {
     //.files is a list, because inputs can allow picking several files. [0] takes the first one.
@@ -48,9 +48,21 @@ export default function VoiceMonitorPage() {
           <div className="mt-10 w-full text-left">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold">Results</h2>
-              <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium capitalize text-secondary-foreground">
-                {features.gender}
-              </span>
+              <div className='flex items-center justify-between gap-4'>
+                <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium capitalize text-secondary-foreground">
+                  {features.gender === 'M'
+                  ? 'Male'
+                  : 'Female'
+                }
+                </span>
+                <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${
+                  features.result === 'HC'
+                  ? "bg-green-100 text-green-700"
+                  : "bg-red-100 text-red-700"
+                }`}>
+                  {features.result}
+                </span>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">

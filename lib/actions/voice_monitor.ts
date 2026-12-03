@@ -11,5 +11,5 @@ export async function getVoiceFeatures(formData: FormData){
         }
     )
     if (!res.ok) throw new Error(`Backend error ${res.status}`)
-    return res.json() as Promise<{ pitch: number; jitter: number; shimmer: number; hnr: number; gender: string }>
+    return res.json() as Promise<{ pitch: number; jitter: number; shimmer: number; hnr: number; gender: string, result: string }>
 }
